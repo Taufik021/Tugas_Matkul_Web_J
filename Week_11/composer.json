@@ -6,6 +6,10 @@
     "license": "MIT",
     "require": {
         "php": "^8.1",
+<<<<<<< HEAD
+=======
+        "firebase/php-jwt": "^7.2",
+>>>>>>> 13077196765bf03b40668c14a8b116fe7686c6db
         "guzzlehttp/guzzle": "^7.2",
         "laravel/framework": "^10.10",
         "laravel/sanctum": "^3.3",

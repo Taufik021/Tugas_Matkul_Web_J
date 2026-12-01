@@ -54,7 +54,10 @@ class Kernel extends HttpKernel
      */
     protected $middlewareAliases = [
         'auth' => \App\Http\Middleware\Authenticate::class,
+<<<<<<< HEAD
         'jwt' => \App\Http\Middleware\AuthenticateWithJwt::class,
+=======
+>>>>>>> 13077196765bf03b40668c14a8b116fe7686c6db
         'auth.basic' => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
         'auth.session' => \Illuminate\Session\Middleware\AuthenticateSession::class,
         'cache.headers' => \Illuminate\Http\Middleware\SetCacheHeaders::class,

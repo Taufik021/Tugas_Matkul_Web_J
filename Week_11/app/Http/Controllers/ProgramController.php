@@ -14,7 +14,11 @@ class ProgramController extends Controller
         $programs = Program::query()->orderBy('id')->get();
 
         if ($this->isApiRequest($request)) {
+<<<<<<< HEAD
             return response()->json(['data' => $programs]);
+=======
+            return response()->json($programs);
+>>>>>>> 13077196765bf03b40668c14a8b116fe7686c6db
         }
 
         return view('programs.index', compact('programs'));
@@ -32,7 +36,11 @@ class ProgramController extends Controller
         $program = Program::create($validated);
 
         if ($this->isApiRequest($request)) {
+<<<<<<< HEAD
             return response()->json(['data' => $program], 201);
+=======
+            return response()->json($program, 201);
+>>>>>>> 13077196765bf03b40668c14a8b116fe7686c6db
         }
 
         return redirect()->route('programs.index')
@@ -59,7 +67,11 @@ class ProgramController extends Controller
         $program->update($validated);
 
         if ($this->isApiRequest($request)) {
+<<<<<<< HEAD
             return response()->json(['data' => $program]);
+=======
+            return response()->json($program);
+>>>>>>> 13077196765bf03b40668c14a8b116fe7686c6db
         }
 
         return redirect()->route('programs.index')

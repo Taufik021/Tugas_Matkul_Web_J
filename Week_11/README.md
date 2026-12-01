@@ -15,12 +15,18 @@ Laravel application for the BangunSewa building-tool rental catalog. The home pa
 
 1. Start MySQL from Laragon.
 2. Create a MySQL database named `bangun_sewa` (or update `DB_DATABASE` in `.env`). The default `.env` values use `127.0.0.1:3306`, user `root`, and an empty password; change them if your MySQL credentials differ.
+<<<<<<< HEAD
 3. From this directory, install dependencies and prepare `.env`:
 
    ```powershell
    composer install
    Copy-Item .env.example .env
    php artisan key:generate
+=======
+3. From this directory, run:
+
+   ```bash
+>>>>>>> 13077196765bf03b40668c14a8b116fe7686c6db
    php artisan migrate --seed
    php artisan serve
    ```
@@ -29,6 +35,7 @@ Laravel application for the BangunSewa building-tool rental catalog. The home pa
 
 The migrations create `categories`, `tools`, and `rental_requests`. The seeder inserts four categories and six sample tools for the catalog. The Eloquent models are `Category`, `Tool`, and `RentalRequest`; the `/` route uses `ToolController@index` and renders `resources/views/tools/index.blade.php`.
 
+<<<<<<< HEAD
 ### Week 11: JWT login and protected Program API
 
 The API signs JWTs with `JWT_SECRET`, or with Laravel's `APP_KEY` when `JWT_SECRET` is not set. `JWT_TTL` sets token lifetime in minutes (default `60`). Generate `APP_KEY` as part of setup and keep it secret. Create a local demo user after migrations:
@@ -106,6 +113,20 @@ curl.exe -i http://127.0.0.1:8000/api/programs -H "Accept: application/json" -H 
 ```
 
 The feature tests use `RefreshDatabase`. Before running them, point `.env.testing` at a separate test database (for example, create `bangun_sewa_test` and set `DB_DATABASE=bangun_sewa_test`) so test migrations do not touch your development data. Then run `php artisan test` from this directory.
+=======
+### API login
+
+Send a `POST` request to `/api/login` with JSON credentials:
+
+```json
+{
+  "email": "user@example.com",
+  "password": "password"
+}
+```
+
+Successful requests return a signed HS256 JWT in `access_token` and `token_type: "bearer"`. The token expires after one hour and is signed with the Laravel `APP_KEY`. Invalid credentials return `401`; invalid request fields return `422`.
+>>>>>>> 13077196765bf03b40668c14a8b116fe7686c6db
 
 ## About Laravel
 
