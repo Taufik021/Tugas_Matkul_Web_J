@@ -1,0 +1,85 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Program;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class ProgramApiTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private string $token;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config(['jwt.secret' => 'test-signing-key']);
+
+        User::create([
+            'name' => 'API User',
+            'email' => 'api@example.com',
+            'password' => 'password',
+        ]);
+
+        $this->token = $this->postJson('/api/login', [
+            'email' => 'api@example.com',
+            'password' => 'password',
+        ])->assertOk()->json('access_token');
+    }
+
+    // TODO 9: Menguji endpoint API untuk daftar, tambah, detail, ubah, dan hapus program.
+    public function test_api_can_list_create_show_update_and_delete_programs(): void
+    {
+        $program = Program::create([
+            'nama' => 'Program Awal',
+            'deskripsi' => 'Deskripsi awal',
+        ]);
+
+        $this->withToken($this->token)->getJson('/api/programs')
+            ->assertOk()
+            ->assertJsonPath('data.0.nama', 'Program Awal');
+
+        $this->withToken($this->token)->postJson('/api/programs', [
+            'nama' => 'Program Baru',
+            'deskripsi' => 'Deskripsi program baru',
+        ])
+            ->assertCreated()
+            ->assertJsonPath('data.nama', 'Program Baru');
+
+        $this->getJson("/api/programs/{$program->id}")
+            ->assertOk()
+            ->assertJsonPath('id', $program->id);
+
+        $this->withToken($this->token)->putJson("/api/programs/{$program->id}", [
+            'nama' => 'Program Diubah',
+            'deskripsi' => 'Deskripsi yang diperbarui',
+        ])
+            ->assertOk()
+            ->assertJsonPath('data.nama', 'Program Diubah');
+
+        $this->withToken($this->token)->deleteJson("/api/programs/{$program->id}")
+            ->assertOk()
+            ->assertExactJson(['message' => 'Program berhasil dihapus.']);
+
+        $this->assertDatabaseMissing('programs', ['id' => $program->id]);
+    }
+
+    public function test_web_program_forms_and_crud_routes_are_available(): void
+    {
+        $this->get('/programs')->assertOk()->assertSee('Daftar Program');
+        $this->get('/programs/create')->assertOk()->assertSee('Tambah Program');
+
+        $program = Program::create([
+            'nama' => 'Program Web',
+            'deskripsi' => 'Deskripsi web',
+        ]);
+
+        $this->get("/programs/{$program->id}/edit")
+            ->assertOk()
+            ->assertSee('Program Web');
+    }
+}
