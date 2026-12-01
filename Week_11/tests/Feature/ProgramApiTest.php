@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Program;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -13,6 +14,14 @@ class ProgramApiTest extends TestCase
     // TODO 9: Menguji endpoint API untuk daftar, tambah, detail, ubah, dan hapus program.
     public function test_api_can_list_create_show_update_and_delete_programs(): void
     {
+        $user = User::factory()->create();
+        $token = $this->postJson('/api/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ])->assertOk()->json('access_token');
+
+        $this->withToken($token);
+
         $program = Program::create([
             'nama' => 'Program Awal',
             'deskripsi' => 'Deskripsi awal',
@@ -45,6 +54,21 @@ class ProgramApiTest extends TestCase
             ->assertExactJson(['message' => 'Program berhasil dihapus.']);
 
         $this->assertDatabaseMissing('programs', ['id' => $program->id]);
+    }
+
+    public function test_api_rejects_an_invalid_bearer_token(): void
+    {
+        $this->withToken('invalidtoken')
+            ->getJson('/api/programs')
+            ->assertUnauthorized()
+            ->assertExactJson(['message' => 'Unauthenticated.']);
+    }
+
+    public function test_api_rejects_requests_without_a_bearer_token(): void
+    {
+        $this->getJson('/api/programs')
+            ->assertUnauthorized()
+            ->assertExactJson(['message' => 'Unauthenticated.']);
     }
 
     public function test_web_program_forms_and_crud_routes_are_available(): void

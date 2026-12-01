@@ -39,6 +39,8 @@ Send a `POST` request to `/api/login` with JSON credentials:
 
 Successful requests return a signed HS256 JWT in `access_token` and `token_type: "bearer"`. The token expires after one hour and is signed with the Laravel `APP_KEY`. Invalid credentials return `401`; invalid request fields return `422`.
 
+The `/api/programs` endpoints require the login token. In your API client, set Authorization to **Bearer Token** and paste the `access_token` value from the login response. Missing, invalid, or expired tokens return `401 Unauthorized`.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
