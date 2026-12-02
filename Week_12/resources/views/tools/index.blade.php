@@ -13,9 +13,14 @@
             <a href="{{ route('tools.index') }}" class="text-2xl font-extrabold tracking-tight text-[#183a32]">
                 Bangun<span class="text-[#e88b36]">Sewa.</span>
             </a>
-            <a href="#katalog" class="rounded-full bg-[#183a32] px-5 py-2.5 font-bold text-white transition hover:bg-[#245447]">
-                Lihat Katalog
-            </a>
+            <nav class="flex items-center gap-3">
+                <a href="{{ route('programs.index') }}" class="hidden rounded-full px-4 py-2 font-semibold text-[#52645a] transition hover:bg-white sm:inline-flex">
+                    Kelola program
+                </a>
+                <a href="#katalog" class="rounded-full bg-[#183a32] px-5 py-2.5 font-bold text-white transition hover:bg-[#245447]">
+                    Lihat Katalog
+                </a>
+            </nav>
         </div>
     </header>
 

@@ -16,6 +16,11 @@ class ProgramImageUploadTest extends TestCase
     {
         Storage::fake('public');
 
+        $this->get(route('programs.create'))
+            ->assertOk()
+            ->assertSee('enctype="multipart/form-data"', false)
+            ->assertSee('name="image"', false);
+
         $this->post(route('programs.store'), [
             'nama' => 'Program Gambar',
             'deskripsi' => 'Program dengan gambar.',
@@ -30,6 +35,40 @@ class ProgramImageUploadTest extends TestCase
             ->assertOk()
             ->assertSee(asset('storage/' . $program->image))
             ->assertSee('alt="Program Gambar"', false);
+    }
+
+    public function test_web_can_edit_and_delete_the_program_image(): void
+    {
+        Storage::fake('public');
+
+        $this->post(route('programs.store'), [
+            'nama' => 'Program Awal',
+            'deskripsi' => 'Deskripsi awal.',
+            'image' => $this->pngUpload(),
+        ])->assertRedirect(route('programs.index'));
+
+        $program = Program::firstOrFail();
+        $originalImage = $program->image;
+
+        $this->get(route('programs.edit', $program))
+            ->assertOk()
+            ->assertSee('name="image"', false)
+            ->assertSee(asset('storage/' . $originalImage));
+
+        $this->put(route('programs.update', $program), [
+            'nama' => 'Program Diedit',
+            'deskripsi' => 'Deskripsi diperbarui.',
+        ])->assertRedirect(route('programs.index'));
+
+        $program->refresh();
+        $this->assertSame($originalImage, $program->image);
+        Storage::disk('public')->assertExists($originalImage);
+
+        $this->delete(route('programs.destroy', $program))
+            ->assertRedirect(route('programs.index'));
+
+        $this->assertDatabaseMissing('programs', ['id' => $program->id]);
+        Storage::disk('public')->assertMissing($originalImage);
     }
 
     public function test_web_upload_requires_an_image_and_limits_it_to_2048_kb(): void
