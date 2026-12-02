@@ -21,8 +21,6 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::post('/login', [AuthController::class, 'login']);
-
-// TODO 5: Mendaftarkan endpoint REST API untuk CRUD program.
 Route::middleware('jwt')->group(function () {
     Route::apiResource('programs', ProgramController::class);
 });

@@ -11,6 +11,26 @@ class ProgramApiTest extends TestCase
 {
     use RefreshDatabase;
 
+    private string $token;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config(['jwt.secret' => 'test-signing-key']);
+
+        User::create([
+            'name' => 'API User',
+            'email' => 'api@example.com',
+            'password' => 'password',
+        ]);
+
+        $this->token = $this->postJson('/api/login', [
+            'email' => 'api@example.com',
+            'password' => 'password',
+        ])->assertOk()->json('access_token');
+    }
+
     // TODO 9: Menguji endpoint API untuk daftar, tambah, detail, ubah, dan hapus program.
     public function test_api_can_list_create_show_update_and_delete_programs(): void
     {
@@ -27,29 +47,29 @@ class ProgramApiTest extends TestCase
             'deskripsi' => 'Deskripsi awal',
         ]);
 
-        $this->getJson('/api/programs')
+        $this->withToken($this->token)->getJson('/api/programs')
             ->assertOk()
-            ->assertJsonFragment(['nama' => 'Program Awal']);
+            ->assertJsonPath('data.0.nama', 'Program Awal');
 
-        $this->postJson('/api/programs', [
+        $this->withToken($this->token)->postJson('/api/programs', [
             'nama' => 'Program Baru',
             'deskripsi' => 'Deskripsi program baru',
         ])
             ->assertCreated()
-            ->assertJsonPath('nama', 'Program Baru');
+            ->assertJsonPath('data.nama', 'Program Baru');
 
         $this->getJson("/api/programs/{$program->id}")
             ->assertOk()
             ->assertJsonPath('id', $program->id);
 
-        $this->putJson("/api/programs/{$program->id}", [
+        $this->withToken($this->token)->putJson("/api/programs/{$program->id}", [
             'nama' => 'Program Diubah',
             'deskripsi' => 'Deskripsi yang diperbarui',
         ])
             ->assertOk()
-            ->assertJsonPath('nama', 'Program Diubah');
+            ->assertJsonPath('data.nama', 'Program Diubah');
 
-        $this->deleteJson("/api/programs/{$program->id}")
+        $this->withToken($this->token)->deleteJson("/api/programs/{$program->id}")
             ->assertOk()
             ->assertExactJson(['message' => 'Program berhasil dihapus.']);
 
