@@ -40,7 +40,7 @@ class LoginApiTest extends TestCase
             'email' => 'user@example.com',
             'password' => 'wrong-password',
         ])->assertUnauthorized()
-            ->assertExactJson(['message' => 'Invalid credentials.']);
+            ->assertExactJson(['message' => 'Email atau password salah.']);
     }
 
     public function test_login_fails_when_the_user_does_not_exist(): void
@@ -49,7 +49,7 @@ class LoginApiTest extends TestCase
             'email' => 'missing@example.com',
             'password' => 'password',
         ])->assertUnauthorized()
-            ->assertExactJson(['message' => 'Invalid credentials.']);
+            ->assertExactJson(['message' => 'Email atau password salah.']);
     }
 
     private function signingKey(): string

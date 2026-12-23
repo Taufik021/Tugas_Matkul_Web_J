@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kelola dan jelajahi daftar program BangunSewa melalui integrasi API dan autentikasi JWT.">
+    <meta name="description"
+        content="Kelola dan jelajahi daftar program BangunSewa melalui integrasi API dan autentikasi JWT.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#f7f8f4">
     <link rel="canonical" href="http://localhost:3000/">
@@ -24,9 +25,15 @@
                 </span>
             </div>
             <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-3">
-                <a href="#login-section" class="rounded-full px-3 py-1.5 text-xs font-bold text-[#52645a] transition hover:bg-white">Login JWT</a>
-                <a href="#kelola-program" class="rounded-full px-3 py-1.5 text-xs font-bold text-[#52645a] transition hover:bg-white">Kelola Program</a>
-                <a href="#daftar-program" class="rounded-full px-3 py-1.5 text-xs font-bold text-[#52645a] transition hover:bg-white">Daftar Program</a>
+                <a href="#login-section"
+                    class="rounded-full px-3 py-1.5 text-xs font-bold text-[#52645a] transition hover:bg-white">Login
+                    JWT</a>
+                <a href="#kelola-program"
+                    class="rounded-full px-3 py-1.5 text-xs font-bold text-[#52645a] transition hover:bg-white">Kelola
+                    Program</a>
+                <a href="#daftar-program"
+                    class="rounded-full px-3 py-1.5 text-xs font-bold text-[#52645a] transition hover:bg-white">Daftar
+                    Program</a>
                 <span id="auth-badge"
                     class="rounded-full border border-[#dce5da] bg-white px-4 py-1.5 text-xs font-bold text-[#65756c]">
                     Belum Login
@@ -46,18 +53,26 @@
         <!-- Section Pengantar & Hierarki Heading H1 -->
         <section class="rounded-3xl border border-[#e7ebe4] bg-white p-6 shadow-sm sm:p-8">
             <p class="text-xs font-extrabold uppercase tracking-[1.8px] text-[#e88b36]">Program BangunSewa</p>
-            <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-[#183a32] sm:text-4xl">Daftar &amp; Kelola Program</h1>
+            <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-[#183a32] sm:text-4xl">Daftar &amp; Kelola
+                Program</h1>
             <p class="mt-2 max-w-2xl text-sm leading-6 text-[#65756c]">
-                Halaman program BangunSewa terhubung langsung dengan REST API Laravel menggunakan autentikasi JWT, struktur HTML semantik, dan URL slug yang deskriptif.
+                Website promosi alat elektronik merupakan platform digital
+                yang digunakan untuk memperkenalkan dan mempromosikan berbagai
+                produk elektronik. Website ini menyediakan informasi mengenai
+                nama produk, gambar, deskripsi, spesifikasi, dan harga sehingga
+                pengunjung dapat mengenal serta mempertimbangkan produk yang
+                ditawarkan dengan mudah.
             </p>
         </section>
 
         <!-- Section Login JWT -->
-        <section id="login-section" aria-labelledby="login-heading" class="rounded-3xl border border-[#e7ebe4] bg-white p-6 shadow-sm sm:p-8">
+        <section id="login-section" aria-labelledby="login-heading"
+            class="rounded-3xl border border-[#e7ebe4] bg-white p-6 shadow-sm sm:p-8">
             <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <p class="text-xs font-extrabold uppercase tracking-[1.8px] text-[#e88b36]">Autentikasi JWT</p>
-                    <h2 id="login-heading" class="mt-1 text-2xl font-extrabold text-[#183a32]">Login untuk Mengakses API Program</h2>
+                    <h2 id="login-heading" class="mt-1 text-2xl font-extrabold text-[#183a32]">Login untuk Mengakses API
+                        Program</h2>
                     <p class="mt-1 text-sm text-[#65756c]">
                         Mengirim <code class="rounded bg-[#f1f5ee] px-1.5 py-0.5 text-xs">POST /api/login</code> dan
                         menyimpan Bearer Token untuk endpoint terproteksi.
@@ -90,7 +105,8 @@
         </section>
 
         <!-- Section Form Tambah / Edit Program -->
-        <section id="kelola-program" aria-labelledby="form-title" class="rounded-3xl border border-[#e7ebe4] bg-white p-6 shadow-sm sm:p-8">
+        <section id="kelola-program" aria-labelledby="form-title"
+            class="rounded-3xl border border-[#e7ebe4] bg-white p-6 shadow-sm sm:p-8">
             <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <p id="form-mode-label" class="text-xs font-extrabold uppercase tracking-[1.8px] text-[#e88b36]">
@@ -142,7 +158,8 @@
             <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <p class="text-xs font-extrabold uppercase tracking-[1.8px] text-[#e88b36]">Data Dinamis API</p>
-                    <h2 id="daftar-program-heading" class="mt-1 text-2xl font-extrabold text-[#183a32]">Daftar Program</h2>
+                    <h2 id="daftar-program-heading" class="mt-1 text-2xl font-extrabold text-[#183a32]">Daftar Program
+                    </h2>
                 </div>
                 <div class="flex items-center gap-3">
                     <span id="program-count" class="text-sm font-semibold text-[#65756c]">0 program</span>

@@ -81,7 +81,7 @@ class ProgramApiTest extends TestCase
         $this->withToken('invalidtoken')
             ->getJson('/api/programs')
             ->assertUnauthorized()
-            ->assertExactJson(['message' => 'Unauthenticated.']);
+            ->assertExactJson(['message' => 'Token is invalid.']);
     }
 
     public function test_api_rejects_requests_without_a_bearer_token(): void

@@ -34,7 +34,7 @@ class ProgramImageUploadTest extends TestCase
         $this->get(route('programs.index'))
             ->assertOk()
             ->assertSee(asset('storage/' . $program->image))
-            ->assertSee('alt="Program Gambar"', false);
+            ->assertSee('alt="Program Program Gambar - BangunSewa"', false);
     }
 
     public function test_web_can_edit_and_delete_the_program_image(): void
