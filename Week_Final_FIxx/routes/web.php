@@ -7,24 +7,30 @@ use App\Http\Controllers\ToolController;
 use App\Http\Controllers\WebAuthController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman utama katalog penyewaan alat bangunan
+// Halaman utama katalog penyewaan alat bangunan (publik)
 Route::get('/', [ToolController::class, 'index'])->name('tools.index');
 Route::get('/alat/{tool}', [ToolController::class, 'show'])->name('tools.show');
-
-// Alur penyewaan alat bangunan (pengunjung)
-Route::post('/sewa', [RentalController::class, 'store'])->name('rentals.store');
-Route::get('/sewa/sukses/{rental}', [RentalController::class, 'success'])->name('rentals.success');
 Route::get('/cek-sewa', [RentalController::class, 'track'])->name('rentals.track');
 
-// Autentikasi Admin
+// Autentikasi Pengguna & Admin
 Route::middleware('guest')->group(function () {
     Route::get('/login', [WebAuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [WebAuthController::class, 'login'])->name('login.submit');
+    Route::get('/register', [WebAuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [WebAuthController::class, 'register'])->name('register.submit');
 });
 
 Route::post('/logout', [WebAuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+// Alur penyewaan alat (wajib login user/admin)
+Route::middleware('auth')->group(function () {
+    Route::post('/sewa', [RentalController::class, 'store'])->name('rentals.store');
+    Route::get('/sewa/sukses/{rental}', [RentalController::class, 'success'])->name('rentals.success');
+    Route::get('/sewa-saya', [RentalController::class, 'myRentals'])->name('rentals.my');
+    Route::patch('/sewa-saya/{rental}/batal', [RentalController::class, 'cancel'])->name('rentals.cancel');
+});
 
 // Panel Admin: Kelola Penyewaan, Kelola Alat Sewa, dan Promosi
 Route::middleware(['auth', 'admin'])->group(function () {
@@ -45,6 +51,7 @@ Route::get('/robots.txt', function () {
         'Allow: /',
         'Disallow: /api/',
         'Disallow: /admin/',
+        'Disallow: /sewa-saya',
         'Disallow: /programs/create',
         'Disallow: /programs/*/edit',
         '',

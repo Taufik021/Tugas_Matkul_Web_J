@@ -70,14 +70,17 @@
                 btn.addEventListener('click', function () {
                     if (!toolSelect || toolSelect.tagName !== 'SELECT') return;
                     toolSelect.value = btn.dataset.toolId || '';
+                    if (startInput && btn.dataset.defaultDate) {
+                        startInput.value = btn.dataset.defaultDate;
+                    }
                     updateEstimate();
                     const section = document.getElementById('sewa');
                     if (section) {
                         section.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                     setTimeout(function () {
-                        const nameInput = document.getElementById('customer_name');
-                        if (nameInput) nameInput.focus({ preventScroll: true });
+                        const dateInput = document.getElementById('start_date');
+                        if (dateInput) dateInput.focus({ preventScroll: true });
                     }, 450);
                 });
             });

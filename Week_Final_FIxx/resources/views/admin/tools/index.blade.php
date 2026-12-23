@@ -54,11 +54,16 @@
                             @endif
                         </div>
                         <div class="card-body">
+                            <div class="stock-row">
+                                <span class="status-badge {{ $tool->available_now > 0 ? 'status-active' : ($tool->stock > 0 ? 'status-pending' : 'status-rejected') }}">
+                                    {{ $tool->availability_badge_text }}
+                                </span>
+                            </div>
                             <h2 style="font-size:1.25rem">{{ $tool->name }}</h2>
                             <p class="desc">{{ $tool->description }}</p>
                             <div class="card-foot">
                                 <p class="price">{{ $tool->formatted_price }} <small>/hari</small></p>
-                                <span class="muted" style="font-size:.82rem;font-weight:700">{{ $tool->rental_requests_count }} sewa</span>
+                                <span class="muted" style="font-size:.82rem;font-weight:700">Stok: {{ $tool->stock }} · {{ $tool->rental_requests_count }} sewa</span>
                             </div>
                             <div class="card-actions">
                                 <a href="{{ route('admin.tools.edit', $tool) }}" class="btn btn-outline btn-sm">Edit</a>

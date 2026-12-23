@@ -555,3 +555,35 @@ code.inline { padding: 2px 8px; border-radius: 6px; background: var(--brand-soft
     .receipt-card { padding: 28px 18px; }
     .receipt-grid, .detail-points, .kpi-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ---------- Stock availability, user auth & schedules ---------- */
+.stock-row { margin-bottom: 10px; }
+.wait-note {
+    margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+    background: #fff6e2; border: 1px solid #f0d7a0; color: #8a5300;
+    font-size: .84rem; line-height: 1.45;
+}
+.account-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 14px 16px; border-radius: 14px; background: var(--brand-soft); border: 1px solid #c9dfd6;
+    margin-bottom: 20px;
+}
+.auth-gate { text-align: center; padding: 24px 12px; }
+.auth-gate .empty-icon {
+    width: 58px; height: 58px; border-radius: 18px; margin: 0 auto 16px;
+    display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-strong);
+}
+.auth-gate .empty-icon svg { width: 28px; height: 28px; }
+.auth-gate h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.auth-gate p { color: var(--muted); font-size: .94rem; max-width: 44ch; margin-inline: auto; }
+.schedule-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.schedule-list li {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line);
+}
+.checkbox-row {
+    display: inline-flex; align-items: center; gap: 10px; font-size: .92rem; font-weight: 600;
+    color: var(--ink-2); cursor: pointer;
+}
+.checkbox-row input { width: 18px; height: 18px; accent-color: var(--brand); }

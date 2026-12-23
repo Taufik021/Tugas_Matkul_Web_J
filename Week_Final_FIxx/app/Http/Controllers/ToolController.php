@@ -21,12 +21,12 @@ class ToolController extends Controller
             ->get();
 
         $allTools = Tool::query()
-            ->with('category')
+            ->with(['category', 'blockingRentals'])
             ->orderBy('name')
             ->get();
 
         $tools = Tool::query()
-            ->with('category')
+            ->with(['category', 'blockingRentals'])
             ->when($categorySlug, function ($query) use ($categorySlug) {
                 $query->whereHas('category', function ($categoryQuery) use ($categorySlug) {
                     $categoryQuery->where('slug', $categorySlug);
@@ -46,8 +46,10 @@ class ToolController extends Controller
             ->get();
 
         $minPrice = $allTools->min('price_per_day') ?? 0;
+        $totalUnits = (int) $allTools->sum('stock');
+        $availableUnitsNow = (int) $allTools->sum(fn (Tool $tool) => $tool->available_now);
         $activeRentalsCount = RentalRequest::query()
-            ->whereIn('status', ['pending', 'approved', 'active'])
+            ->whereIn('status', Tool::BLOCKING_STATUSES)
             ->count();
 
         $selectedToolId = old('tool_id', $request->query('tool_id'));
@@ -59,6 +61,8 @@ class ToolController extends Controller
             'keyword',
             'categorySlug',
             'minPrice',
+            'totalUnits',
+            'availableUnitsNow',
             'activeRentalsCount',
             'selectedToolId'
         ));
@@ -66,10 +70,10 @@ class ToolController extends Controller
 
     public function show(Tool $tool): View
     {
-        $tool->load('category');
+        $tool->load(['category', 'blockingRentals']);
 
         $otherTools = Tool::query()
-            ->with('category')
+            ->with(['category', 'blockingRentals'])
             ->whereKeyNot($tool->id)
             ->orderBy('id')
             ->limit(3)

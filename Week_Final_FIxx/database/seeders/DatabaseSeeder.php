@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Admin BangunSewa',
                 'password' => 'password',
                 'role' => 'admin',
+                'phone' => '081200000001',
             ]
         );
 
@@ -27,6 +28,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Demo User',
                 'password' => 'password',
                 'role' => 'user',
+                'phone' => '081234567890',
             ]
         );
 
@@ -56,6 +58,7 @@ class DatabaseSeeder extends Seeder
                 'image' => 'programs/bor-tangan.jpg',
                 'category' => 'alat-listrik',
                 'price_per_day' => 50000,
+                'stock' => 3,
             ],
             [
                 'nama' => 'Gerinda Tangan',
@@ -63,6 +66,7 @@ class DatabaseSeeder extends Seeder
                 'image' => 'programs/gerinda-tangan.jpg',
                 'category' => 'alat-listrik',
                 'price_per_day' => 45000,
+                'stock' => 2,
             ],
             [
                 'nama' => 'Tangga Aluminium',
@@ -70,6 +74,7 @@ class DatabaseSeeder extends Seeder
                 'image' => 'programs/tangga-aluminium.jpg',
                 'category' => 'alat-akses',
                 'price_per_day' => 35000,
+                'stock' => 2,
             ],
             [
                 'nama' => 'Mesin Molen Beton',
@@ -77,6 +82,7 @@ class DatabaseSeeder extends Seeder
                 'image' => 'programs/molen-beton.jpg',
                 'category' => 'alat-konstruksi',
                 'price_per_day' => 250000,
+                'stock' => 1,
             ],
             [
                 'nama' => 'Jack Hammer',
@@ -84,6 +90,7 @@ class DatabaseSeeder extends Seeder
                 'image' => 'programs/jack-hammer.jpg',
                 'category' => 'alat-listrik',
                 'price_per_day' => 200000,
+                'stock' => 1,
             ],
             [
                 'nama' => 'Mesin Pemotong Keramik',
@@ -91,6 +98,7 @@ class DatabaseSeeder extends Seeder
                 'image' => 'programs/pemotong-keramik.jpg',
                 'category' => 'alat-potong',
                 'price_per_day' => 75000,
+                'stock' => 2,
             ],
         ];
 
@@ -111,6 +119,7 @@ class DatabaseSeeder extends Seeder
                     'image_source' => 'BangunSewa Studio',
                     'description' => $item['deskripsi'],
                     'price_per_day' => $item['price_per_day'],
+                    'stock' => $item['stock'],
                 ]
             );
         }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f4ee">
-    <meta name="description" content="@yield('description', 'BangunSewa — tempat penyewaan alat bangunan lengkap dengan harga transparan per hari dan pengajuan sewa online.')">
+    <meta name="description" content="@yield('description', 'BangunSewa — tempat penyewaan alat bangunan lengkap dengan stok real-time, harga harian transparan, dan akun penyewa.')">
     <meta name="robots" content="@yield('robots', 'index, follow')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <title>@yield('title', 'BangunSewa — Penyewaan Alat Bangunan')</title>
@@ -37,8 +37,20 @@
             <nav class="nav-inline" aria-label="Navigasi cepat">
                 <a href="{{ route('tools.index') }}#katalog" class="nav-link">Katalog</a>
                 <a href="{{ route('tools.index') }}#cara-sewa" class="nav-link">Cara Sewa</a>
-                <a href="{{ route('rentals.track') }}" class="nav-link" @if (request()->routeIs('rentals.track')) aria-current="page" @endif>Cek Sewa</a>
-                <a href="{{ route('tools.index') }}#sewa" class="btn btn-primary btn-sm">Ajukan Sewa</a>
+                @auth
+                    <a href="{{ route('rentals.my') }}" class="nav-link" @if (request()->routeIs('rentals.my')) aria-current="page" @endif>Sewa Saya</a>
+                    @if (auth()->user()->isAdmin())
+                        <a href="{{ route('admin.rentals.index') }}" class="nav-link" @if (request()->routeIs('admin.rentals.*')) aria-current="page" @endif>
+                            Admin
+                            @if ($pendingRentalCount > 0)
+                                <span class="mini-badge" style="margin-left:4px">{{ $pendingRentalCount }}</span>
+                            @endif
+                        </a>
+                    @endif
+                @else
+                    <a href="{{ route('rentals.track') }}" class="nav-link" @if (request()->routeIs('rentals.track')) aria-current="page" @endif>Cek Sewa</a>
+                    <a href="{{ route('login') }}" class="btn btn-primary btn-sm">Login</a>
+                @endauth
             </nav>
 
             <nav class="nav-menu-wrap" aria-label="Menu akun dan navigasi">
@@ -55,7 +67,7 @@
                         <line x1="4" y1="12" x2="20" y2="12"/>
                         <line x1="4" y1="18" x2="20" y2="18"/>
                     </svg>
-                    <span>Menu</span>
+                    <span>{{ auth()->check() ? \Illuminate\Support\Str::limit(auth()->user()->name, 14) : 'Menu' }}</span>
                 </button>
 
                 <div id="nav-menu-dropdown" class="menu-dropdown hidden">
@@ -64,17 +76,25 @@
                     <a href="{{ route('tools.index') }}#sewa" class="menu-item">Formulir Sewa</a>
                     <a href="{{ route('rentals.track') }}" class="menu-item" @if (request()->routeIs('rentals.track')) aria-current="page" @endif>Cek Status Sewa</a>
 
-                    @if (auth()->check() && auth()->user()->isAdmin())
+                    @auth
                         <div class="menu-divider" role="separator"></div>
-                        <div class="admin-badge"><i></i> Mode Admin</div>
-                        <a href="{{ route('admin.rentals.index') }}" class="menu-item" @if (request()->routeIs('admin.rentals.*')) aria-current="page" @endif>
-                            <span>Kelola Penyewaan</span>
-                            @if ($pendingRentalCount > 0)
-                                <span class="mini-badge">{{ $pendingRentalCount }}</span>
-                            @endif
-                        </a>
-                        <a href="{{ route('admin.tools.index') }}" class="menu-item" @if (request()->routeIs('admin.tools.*')) aria-current="page" @endif>Kelola Alat Sewa</a>
-                        <a href="{{ route('programs.index') }}" class="menu-item" @if (request()->routeIs('programs.*')) aria-current="page" @endif>Kelola Promosi</a>
+                        <div class="admin-badge">
+                            <i></i>
+                            <span>{{ auth()->user()->name }} ({{ auth()->user()->isAdmin() ? 'Admin' : 'Penyewa' }})</span>
+                        </div>
+                        <a href="{{ route('rentals.my') }}" class="menu-item" @if (request()->routeIs('rentals.my')) aria-current="page" @endif>Penyewaan Saya</a>
+
+                        @if (auth()->user()->isAdmin())
+                            <a href="{{ route('admin.rentals.index') }}" class="menu-item" @if (request()->routeIs('admin.rentals.*')) aria-current="page" @endif>
+                                <span>Kelola Penyewaan</span>
+                                @if ($pendingRentalCount > 0)
+                                    <span class="mini-badge">{{ $pendingRentalCount }}</span>
+                                @endif
+                            </a>
+                            <a href="{{ route('admin.tools.index') }}" class="menu-item" @if (request()->routeIs('admin.tools.*')) aria-current="page" @endif>Kelola Alat &amp; Stok</a>
+                            <a href="{{ route('programs.index') }}" class="menu-item" @if (request()->routeIs('programs.*')) aria-current="page" @endif>Kelola Promosi</a>
+                        @endif
+
                         <div class="menu-divider" role="separator"></div>
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf
@@ -82,8 +102,9 @@
                         </form>
                     @else
                         <div class="menu-divider" role="separator"></div>
-                        <a href="{{ route('login') }}" class="menu-item menu-item-primary">Login Admin</a>
-                    @endif
+                        <a href="{{ route('login') }}" class="menu-item menu-item-primary">Login</a>
+                        <a href="{{ route('register') }}" class="menu-item">Daftar Akun Baru</a>
+                    @endauth
                 </div>
             </nav>
         </div>
@@ -109,11 +130,11 @@
                     <a href="{{ route('tools.index') }}#katalog">Katalog Alat</a>
                     <a href="{{ route('tools.index') }}#sewa">Ajukan Sewa</a>
                     <a href="{{ route('rentals.track') }}">Cek Status</a>
-                    @if (auth()->check() && auth()->user()->isAdmin())
-                        <a href="{{ route('admin.rentals.index') }}">Kelola Penyewaan</a>
+                    @auth
+                        <a href="{{ route('rentals.my') }}">Sewa Saya</a>
                     @else
-                        <a href="{{ route('login') }}">Login Admin</a>
-                    @endif
+                        <a href="{{ route('login') }}">Login</a>
+                    @endauth
                 </nav>
             </div>
             <p class="copy">&copy; {{ date('Y') }} BangunSewa. Semua hak dilindungi.</p>

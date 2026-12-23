@@ -25,23 +25,30 @@
 
             <div class="row-2">
                 <div class="field">
-                    <label for="category_id">Kategori <span class="req">*</span></label>
-                    <select id="category_id" name="category_id" required class="select">
-                        <option value="">Pilih kategori</option>
-                        @foreach ($categories as $category)
-                            <option value="{{ $category->id }}" @selected((string) old('category_id') === (string) $category->id)>
-                                {{ $category->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('category_id') <p role="alert" class="field-error">{{ $message }}</p> @enderror
-                </div>
-
-                <div class="field">
                     <label for="price_per_day">Harga sewa per hari (Rp) <span class="req">*</span></label>
                     <input id="price_per_day" name="price_per_day" type="number" value="{{ old('price_per_day') }}" min="1000" step="1000" required class="input" placeholder="Contoh: 75000">
                     @error('price_per_day') <p role="alert" class="field-error">{{ $message }}</p> @enderror
                 </div>
+
+                <div class="field">
+                    <label for="stock">Jumlah stok unit <span class="req">*</span></label>
+                    <input id="stock" name="stock" type="number" value="{{ old('stock', 1) }}" min="0" max="1000" required class="input" placeholder="Contoh: 2">
+                    <p class="hint">Banyaknya unit alat ini yang tersedia untuk disewa bersamaan.</p>
+                    @error('stock') <p role="alert" class="field-error">{{ $message }}</p> @enderror
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="category_id">Kategori <span class="req">*</span></label>
+                <select id="category_id" name="category_id" required class="select">
+                    <option value="">Pilih kategori</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}" @selected((string) old('category_id') === (string) $category->id)>
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('category_id') <p role="alert" class="field-error">{{ $message }}</p> @enderror
             </div>
 
             <div class="field">

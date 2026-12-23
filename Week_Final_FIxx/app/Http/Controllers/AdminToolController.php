@@ -16,7 +16,7 @@ class AdminToolController extends Controller
     public function index(): View
     {
         $tools = Tool::query()
-            ->with('category')
+            ->with(['category', 'blockingRentals'])
             ->withCount('rentalRequests')
             ->orderBy('id')
             ->get();
@@ -42,6 +42,7 @@ class AdminToolController extends Controller
             'name' => trim($validated['name']),
             'description' => trim($validated['description']),
             'price_per_day' => (int) $validated['price_per_day'],
+            'stock' => (int) $validated['stock'],
             'image_url' => '/storage/' . $imagePath,
             'image_source' => 'BangunSewa',
         ]);
@@ -67,6 +68,7 @@ class AdminToolController extends Controller
             'name' => trim($validated['name']),
             'description' => trim($validated['description']),
             'price_per_day' => (int) $validated['price_per_day'],
+            'stock' => (int) $validated['stock'],
         ];
 
         $oldStoragePath = $this->extractLocalStoragePath($tool->image_url);
@@ -113,6 +115,7 @@ class AdminToolController extends Controller
             'category_id' => ['required', 'integer', 'exists:categories,id'],
             'name' => ['required', 'string', 'max:120'],
             'price_per_day' => ['required', 'integer', 'min:1000', 'max:100000000'],
+            'stock' => ['required', 'integer', 'min:0', 'max:1000'],
             'description' => ['required', 'string', 'max:2000'],
             'image' => $requireImage
                 ? ['required', 'image', 'max:2048']
@@ -122,6 +125,9 @@ class AdminToolController extends Controller
             'name.required' => 'Nama alat wajib diisi.',
             'price_per_day.required' => 'Harga sewa per hari wajib diisi.',
             'price_per_day.min' => 'Harga sewa minimal Rp1.000 per hari.',
+            'stock.required' => 'Jumlah stok unit wajib diisi.',
+            'stock.integer' => 'Jumlah stok harus berupa angka bulat.',
+            'stock.min' => 'Jumlah stok minimal 0 unit.',
             'description.required' => 'Deskripsi alat wajib diisi.',
             'image.required' => 'Foto alat wajib diunggah.',
             'image.image' => 'File yang diunggah harus berupa gambar.',

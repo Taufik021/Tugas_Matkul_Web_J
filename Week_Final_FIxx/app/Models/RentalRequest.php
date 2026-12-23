@@ -20,6 +20,7 @@ class RentalRequest extends Model
 
     protected $fillable = [
         'tool_id',
+        'user_id',
         'customer_name',
         'phone',
         'start_date',
@@ -35,6 +36,11 @@ class RentalRequest extends Model
     public function tool(): BelongsTo
     {
         return $this->belongsTo(Tool::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function getBookingCodeAttribute(): string
@@ -88,5 +94,10 @@ class RentalRequest extends Model
         }
 
         return $digits;
+    }
+
+    public function canBeCancelledByUser(): bool
+    {
+        return $this->status === 'pending';
     }
 }

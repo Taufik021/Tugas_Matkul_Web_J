@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Login Admin | BangunSewa')
-@section('description', 'Masuk sebagai Admin BangunSewa untuk mengelola penyewaan dan katalog alat bangunan.')
+@section('title', 'Login | BangunSewa')
+@section('description', 'Masuk ke akun BangunSewa untuk mengajukan penyewaan alat bangunan atau mengelola transaksi sebagai Admin.')
 @section('robots', 'noindex, follow')
 @section('canonical', url('/login'))
 
@@ -9,9 +9,9 @@
     <div class="container-narrow page-head">
         <a href="{{ route('tools.index') }}" class="back-link">← Kembali ke katalog</a>
         <div style="margin-top:22px">
-            <span class="eyebrow">Khusus pengelola</span>
-            <h1>Login Admin BangunSewa</h1>
-            <p>Masuk sebagai <strong>Admin</strong> untuk mengelola pengajuan sewa masuk, memperbarui status penyewaan, serta menambah atau mengedit alat bangunan. Pengunjung dapat menyewa dan melacak status tanpa login.</p>
+            <span class="eyebrow">Masuk akun</span>
+            <h1>Login BangunSewa</h1>
+            <p>Masuk dengan akun <strong>Penyewa (User)</strong> untuk menyewa alat bangunan &amp; melihat riwayat sewa Anda, atau sebagai <strong>Admin</strong> untuk mengelola penyewaan dan stok alat.</p>
         </div>
     </div>
 
@@ -20,8 +20,8 @@
             @csrf
 
             <div class="field">
-                <label for="email">Email Admin</label>
-                <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus class="input" placeholder="admin@example.com">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus class="input" placeholder="contoh@email.com">
                 @error('email') <p role="alert" class="field-error">{{ $message }}</p> @enderror
             </div>
 
@@ -31,14 +31,17 @@
                 @error('password') <p role="alert" class="field-error">{{ $message }}</p> @enderror
             </div>
 
-            <div class="note-box">
-                <strong>Akun Demo Admin:</strong><br>
-                Email: <code>admin@example.com</code> · Password: <code>password</code>
-            </div>
+            <label class="checkbox-row" for="remember">
+                <input id="remember" name="remember" type="checkbox" value="1">
+                <span>Ingat saya di perangkat ini</span>
+            </label>
 
-            <div class="form-actions">
-                <a href="{{ route('tools.index') }}" class="btn btn-outline">Batal</a>
-                <button type="submit" class="btn btn-primary">Masuk sebagai Admin</button>
+            <div class="form-actions" style="justify-content:space-between;align-items:center">
+                <p class="muted" style="font-size:.9rem">
+                    Belum punya akun?
+                    <a href="{{ route('register') }}" style="color:var(--brand);font-weight:700;text-decoration:underline">Daftar sekarang</a>
+                </p>
+                <button type="submit" class="btn btn-primary">Masuk</button>
             </div>
         </form>
     </div>

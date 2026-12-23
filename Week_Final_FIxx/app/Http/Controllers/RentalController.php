@@ -3,8 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\RentalRequest;
+use App\Models\Tool;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -36,14 +40,60 @@ class RentalController extends Controller
             'days.max' => 'Lama sewa maksimal 90 hari.',
         ]);
 
-        $rental = RentalRequest::create([
-            'tool_id' => $validated['tool_id'],
-            'customer_name' => trim($validated['customer_name']),
-            'phone' => trim($validated['phone']),
-            'start_date' => $validated['start_date'],
-            'days' => (int) $validated['days'],
-            'status' => 'pending',
-        ]);
+        $user = Auth::user();
+        $startDate = Carbon::parse($validated['start_date'])->startOfDay();
+        $days = (int) $validated['days'];
+
+        $result = DB::transaction(function () use ($validated, $user, $startDate, $days) {
+            $tool = Tool::query()->lockForUpdate()->findOrFail($validated['tool_id']);
+
+            if ((int) $tool->stock <= 0) {
+                return [
+                    'error' => "Maaf, stok {$tool->name} saat ini sedang kosong (0 unit).",
+                    'field' => 'tool_id',
+                ];
+            }
+
+            $blockingRentals = RentalRequest::query()
+                ->where('tool_id', $tool->id)
+                ->whereIn('status', Tool::BLOCKING_STATUSES)
+                ->get();
+
+            $available = $tool->availableUnitsForRange($startDate, $days, $blockingRentals);
+
+            if ($available < 1) {
+                $nextAvailable = $tool->nextAvailableDate($startDate->copy()->addDay(), $days, $blockingRentals);
+
+                return [
+                    'error' => "Maaf, seluruh unit {$tool->name} ({$tool->stock} unit) sudah disewa pada tanggal {$startDate->format('d M Y')} selama {$days} hari. Alat tersedia kembali mulai {$nextAvailable->format('d M Y')}.",
+                    'field' => 'start_date',
+                ];
+            }
+
+            $rental = RentalRequest::create([
+                'tool_id' => $tool->id,
+                'user_id' => $user->id,
+                'customer_name' => trim($validated['customer_name']),
+                'phone' => trim($validated['phone']),
+                'start_date' => $startDate->toDateString(),
+                'days' => $days,
+                'status' => 'pending',
+            ]);
+
+            if (empty($user->phone)) {
+                $user->update(['phone' => trim($validated['phone'])]);
+            }
+
+            return ['rental' => $rental];
+        });
+
+        if (isset($result['error'])) {
+            return back()
+                ->withErrors([$result['field'] => $result['error']])
+                ->withInput();
+        }
+
+        $rental = $result['rental'];
 
         return redirect()
             ->route('rentals.success', $rental)
@@ -53,9 +103,50 @@ class RentalController extends Controller
 
     public function success(RentalRequest $rental): View
     {
-        $rental->load('tool.category');
+        $user = Auth::user();
+        if (! $user->isAdmin() && $rental->user_id !== $user->id) {
+            abort(403, 'Anda tidak memiliki akses ke bukti penyewaan ini.');
+        }
+
+        $rental->load(['tool.category', 'user']);
 
         return view('rentals.success', compact('rental'));
+    }
+
+    public function myRentals(): View
+    {
+        $user = Auth::user();
+
+        $rentals = RentalRequest::query()
+            ->with(['tool.category'])
+            ->where('user_id', $user->id)
+            ->orderByDesc('id')
+            ->get();
+
+        $summary = [
+            'total' => $rentals->count(),
+            'active' => $rentals->whereIn('status', Tool::BLOCKING_STATUSES)->count(),
+            'completed' => $rentals->where('status', 'completed')->count(),
+        ];
+
+        return view('rentals.my-rentals', compact('rentals', 'summary'));
+    }
+
+    public function cancel(RentalRequest $rental): RedirectResponse
+    {
+        $user = Auth::user();
+
+        if (! $user->isAdmin() && $rental->user_id !== $user->id) {
+            abort(403, 'Anda tidak dapat membatalkan penyewaan milik pengguna lain.');
+        }
+
+        if (! $rental->canBeCancelledByUser()) {
+            return back()->with('error', "Pengajuan {$rental->booking_code} tidak dapat dibatalkan karena statusnya sudah \"{$rental->status_label}\".");
+        }
+
+        $rental->update(['status' => 'rejected']);
+
+        return back()->with('success', "Pengajuan sewa {$rental->booking_code} berhasil dibatalkan dan unit kembali tersedia.");
     }
 
     public function track(Request $request): View
@@ -113,7 +204,7 @@ class RentalController extends Controller
         ];
 
         $rentals = RentalRequest::query()
-            ->with('tool.category')
+            ->with(['tool.category', 'user'])
             ->when($statusFilter !== '' && array_key_exists($statusFilter, RentalRequest::STATUSES), function ($query) use ($statusFilter) {
                 $query->where('status', $statusFilter);
             })
@@ -132,6 +223,9 @@ class RentalController extends Controller
                         ->orWhere('phone', 'like', "%{$keyword}%")
                         ->orWhereHas('tool', function ($toolQuery) use ($keyword) {
                             $toolQuery->where('name', 'like', "%{$keyword}%");
+                        })
+                        ->orWhereHas('user', function ($userQuery) use ($keyword) {
+                            $userQuery->where('email', 'like', "%{$keyword}%");
                         });
                 });
             })

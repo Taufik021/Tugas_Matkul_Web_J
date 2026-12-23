@@ -103,6 +103,9 @@
                                 </td>
                                 <td>
                                     <strong>{{ $rental->customer_name }}</strong>
+                                    @if ($rental->user)
+                                        <div class="muted" style="font-size:.78rem">Akun: {{ $rental->user->email }}</div>
+                                    @endif
                                     <div style="font-size:.86rem">
                                         @if ($rental->whatsapp_number)
                                             <a
