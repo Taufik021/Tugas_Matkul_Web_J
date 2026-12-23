@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Kelola dan jelajahi daftar program BangunSewa melalui integrasi API dan autentikasi JWT.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f5f4ee">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link id="canonical-link" rel="canonical" href="/">
+    <link rel="stylesheet" href="./style.css">
+    <title>Daftar Program | BangunSewa</title>
+</head>
+
+<body>
+    <a href="#konten" class="skip-link">Lewati ke konten</a>
+
+    <header class="site-header">
+        <div class="container bar">
+            <a href="#" class="brand" aria-label="BangunSewa">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7V21h3.3l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />
+                    </svg>
+                </span>
+                <span>Bangun<b>Sewa.</b></span>
+            </a>
+            <nav aria-label="Navigasi utama" class="nav">
+                <a href="#login-section" class="hide-sm">Login JWT</a>
+                <a href="#kelola-program" class="hide-sm">Kelola Program</a>
+                <a href="#daftar-program" class="hide-sm">Daftar Program</a>
+                <span id="auth-badge" class="badge">Belum Login</span>
+                <button id="logout-btn" type="button" class="btn btn-danger-ghost btn-sm hidden">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="konten">
+        <!-- Pengantar & H1 -->
+        <section class="container page-head" style="padding-bottom: 28px">
+            <h1 style="margin-top:16px">Daftar &amp; Kelola Program</h1>
+            <p>
+                BangunSewa adalah website penyewaan alat bangunan untuk proyek dan renovasi.
+                Di halaman ini kamu bisa login, lalu menambah, mengubah, dan menghapus
+                program beserta gambarnya. Program yang tersimpan otomatis tampil di
+                daftar di bawah dan di halaman utama BangunSewa.
+            </p>
+        </section>
+
+        <div class="container stack" style="padding-bottom: 80px">
+            <!-- Alert / Feedback Banner -->
+            <div id="alert-box" role="status" aria-live="polite" class="alert hidden"></div>
+
+            <!-- Login JWT -->
+            <section id="login-section" aria-labelledby="login-heading" class="panel">
+                <div class="section-head" style="margin-bottom:22px">
+                    <div>
+                        <span class="eyebrow">Autentikasi JWT</span>
+                        <h2 id="login-heading" style="font-size:1.6rem">Login untuk Mengakses API Program</h2>
+                        <p>
+                            Mengirim <code class="inline">POST /api/login</code> dan menyimpan Bearer Token untuk
+                            endpoint terproteksi.
+                        </p>
+                    </div>
+                    <button id="fill-demo-btn" type="button" class="btn btn-outline btn-sm">Isi Akun Demo</button>
+                </div>
+
+                <form id="login-form" class="row-3">
+                    <div class="field">
+                        <label for="login-email">Email</label>
+                        <input id="login-email" type="email" required placeholder="user@example.com" class="input">
+                    </div>
+                    <div class="field">
+                        <label for="login-password">Password</label>
+                        <input id="login-password" type="password" required placeholder="password" class="input">
+                    </div>
+                    <button id="login-submit-btn" type="submit" class="btn btn-primary">Login &amp; Ambil Token</button>
+                </form>
+            </section>
+
+            <!-- Form Tambah / Edit Program -->
+            <section id="kelola-program" aria-labelledby="form-title" class="panel">
+                <div class="section-head" style="margin-bottom:22px">
+                    <div>
+                        <span id="form-mode-label" class="eyebrow">Create / Update</span>
+                        <h2 id="form-title" style="font-size:1.6rem">Tambah Program Baru</h2>
+                    </div>
+                    <button id="cancel-edit-btn" type="button" class="btn btn-outline btn-sm hidden">Batal Edit</button>
+                </div>
+
+                <form id="program-form" class="form">
+                    <input id="program-id" type="hidden">
+                    <div class="row-2">
+                        <div class="field">
+                            <label for="program-nama">Nama Program</label>
+                            <input id="program-nama" type="text" maxlength="100" required
+                                placeholder="Contoh: Pendidikan" class="input">
+                        </div>
+                        <div class="field">
+                            <label for="program-image">Gambar Program <span id="image-required-mark"
+                                    class="req">*</span></label>
+                            <input id="program-image" type="file" accept="image/*" class="input file-input">
+                            <p id="image-help" class="hint">Wajib diisi saat tambah program baru (maks. 2 MB).</p>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="program-deskripsi">Deskripsi</label>
+                        <textarea id="program-deskripsi" rows="3" required placeholder="Jelaskan detail program..."
+                            class="textarea"></textarea>
+                    </div>
+                    <div class="form-actions" style="border-top:0;padding-top:0">
+                        <button id="program-submit-btn" type="submit" class="btn btn-primary">Simpan Program</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Daftar Program (GET /api/programs) -->
+            <section id="daftar-program" aria-labelledby="daftar-program-heading">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Data Dinamis API</span>
+                        <h2 id="daftar-program-heading">Daftar Program</h2>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                        <span id="program-count" class="count-pill">0 program</span>
+                        <button id="refresh-btn" type="button" class="btn btn-outline btn-sm">Muat Ulang (GET)</button>
+                    </div>
+                </div>
+
+                <div id="programs-container" class="grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="inner">
+                <p>BangunSewa · Platform Program &amp; Sewa Alat Bangunan</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+</body>
+
+</html>
