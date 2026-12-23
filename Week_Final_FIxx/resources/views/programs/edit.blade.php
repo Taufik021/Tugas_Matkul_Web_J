@@ -11,7 +11,7 @@
         <div style="margin-top:22px">
             <span class="eyebrow">Perbarui promosi</span>
             <h1>Edit Promosi</h1>
-            <p>Ubah detail promosi alat elektronik atau pilih gambar baru. Gambar lama tetap digunakan jika tidak diganti.</p>
+            <p>Ubah detail promosi alat bangunan atau pilih gambar baru. Gambar lama tetap digunakan jika tidak diganti.</p>
         </div>
     </div>
 

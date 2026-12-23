@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f5f4ee">
-    <meta name="description" content="@yield('description', 'BangunSewa — promosi dan sewa alat elektronik terpercaya di toko BangunSewa, lengkap dengan harga sewa harian.')">
+    <meta name="description" content="@yield('description', 'BangunSewa — tempat penyewaan alat bangunan lengkap dengan harga transparan per hari dan pengajuan sewa online.')">
     <meta name="robots" content="@yield('robots', 'index, follow')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
-    <title>@yield('title', 'BangunSewa')</title>
+    <title>@yield('title', 'BangunSewa — Penyewaan Alat Bangunan')</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,13 @@
 <body>
     <a href="#konten" class="skip-link">Lewati ke konten</a>
 
+    @php
+        $pendingRentalCount = 0;
+        if (auth()->check() && auth()->user()->isAdmin()) {
+            $pendingRentalCount = \App\Models\RentalRequest::where('status', 'pending')->count();
+        }
+    @endphp
+
     <header class="site-header">
         <div class="container bar">
             <a href="{{ route('tools.index') }}" class="brand" aria-label="BangunSewa — beranda">
@@ -26,7 +33,15 @@
                 </span>
                 <span>Bangun<b>Sewa.</b></span>
             </a>
-            <nav class="nav-menu-wrap" aria-label="Navigasi utama">
+
+            <nav class="nav-inline" aria-label="Navigasi cepat">
+                <a href="{{ route('tools.index') }}#katalog" class="nav-link">Katalog</a>
+                <a href="{{ route('tools.index') }}#cara-sewa" class="nav-link">Cara Sewa</a>
+                <a href="{{ route('rentals.track') }}" class="nav-link" @if (request()->routeIs('rentals.track')) aria-current="page" @endif>Cek Sewa</a>
+                <a href="{{ route('tools.index') }}#sewa" class="btn btn-primary btn-sm">Ajukan Sewa</a>
+            </nav>
+
+            <nav class="nav-menu-wrap" aria-label="Menu akun dan navigasi">
                 <button
                     id="nav-menu-btn"
                     type="button"
@@ -44,18 +59,29 @@
                 </button>
 
                 <div id="nav-menu-dropdown" class="menu-dropdown hidden">
+                    <a href="{{ route('tools.index') }}#katalog" class="menu-item">Katalog Alat</a>
+                    <a href="{{ route('tools.index') }}#cara-sewa" class="menu-item">Cara Sewa</a>
+                    <a href="{{ route('tools.index') }}#sewa" class="menu-item">Formulir Sewa</a>
+                    <a href="{{ route('rentals.track') }}" class="menu-item" @if (request()->routeIs('rentals.track')) aria-current="page" @endif>Cek Status Sewa</a>
+
                     @if (auth()->check() && auth()->user()->isAdmin())
-                        <div class="admin-badge"><i></i> Admin</div>
-                        <a href="{{ route('tools.index') }}#katalog" class="menu-item">Katalog &amp; Promosi</a>
-                        <a href="{{ route('programs.index') }}" class="menu-item" @if (request()->routeIs('programs.index')) aria-current="page" @endif>Kelola promosi</a>
-                        <a href="{{ route('programs.create') }}" class="menu-item menu-item-primary">+ Tambah</a>
+                        <div class="menu-divider" role="separator"></div>
+                        <div class="admin-badge"><i></i> Mode Admin</div>
+                        <a href="{{ route('admin.rentals.index') }}" class="menu-item" @if (request()->routeIs('admin.rentals.*')) aria-current="page" @endif>
+                            <span>Kelola Penyewaan</span>
+                            @if ($pendingRentalCount > 0)
+                                <span class="mini-badge">{{ $pendingRentalCount }}</span>
+                            @endif
+                        </a>
+                        <a href="{{ route('admin.tools.index') }}" class="menu-item" @if (request()->routeIs('admin.tools.*')) aria-current="page" @endif>Kelola Alat Sewa</a>
+                        <a href="{{ route('programs.index') }}" class="menu-item" @if (request()->routeIs('programs.*')) aria-current="page" @endif>Kelola Promosi</a>
                         <div class="menu-divider" role="separator"></div>
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf
                             <button type="submit" class="menu-item menu-item-danger">Keluar</button>
                         </form>
                     @else
-                        <a href="{{ route('tools.index') }}#katalog" class="menu-item">Katalog &amp; Promosi</a>
+                        <div class="menu-divider" role="separator"></div>
                         <a href="{{ route('login') }}" class="menu-item menu-item-primary">Login Admin</a>
                     @endif
                 </div>
@@ -77,12 +103,14 @@
                         </span>
                         <span>BangunSewa.</span>
                     </a>
-                    <p style="margin-top:10px">Promosi dan sewa alat elektronik terpercaya di toko BangunSewa.</p>
+                    <p style="margin-top:10px">Penyewaan alat bangunan praktis untuk proyek dan renovasi harian.</p>
                 </div>
                 <nav aria-label="Navigasi footer">
-                    <a href="{{ route('tools.index') }}#katalog">Katalog &amp; Promo</a>
+                    <a href="{{ route('tools.index') }}#katalog">Katalog Alat</a>
+                    <a href="{{ route('tools.index') }}#sewa">Ajukan Sewa</a>
+                    <a href="{{ route('rentals.track') }}">Cek Status</a>
                     @if (auth()->check() && auth()->user()->isAdmin())
-                        <a href="{{ route('programs.index') }}">Kelola promosi</a>
+                        <a href="{{ route('admin.rentals.index') }}">Kelola Penyewaan</a>
                     @else
                         <a href="{{ route('login') }}">Login Admin</a>
                     @endif

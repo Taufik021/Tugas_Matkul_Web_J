@@ -1,12 +1,22 @@
 <?php
 
+use App\Http\Controllers\AdminToolController;
 use App\Http\Controllers\ProgramController;
+use App\Http\Controllers\RentalController;
 use App\Http\Controllers\ToolController;
 use App\Http\Controllers\WebAuthController;
 use Illuminate\Support\Facades\Route;
 
+// Halaman utama katalog penyewaan alat bangunan
 Route::get('/', [ToolController::class, 'index'])->name('tools.index');
+Route::get('/alat/{tool}', [ToolController::class, 'show'])->name('tools.show');
 
+// Alur penyewaan alat bangunan (pengunjung)
+Route::post('/sewa', [RentalController::class, 'store'])->name('rentals.store');
+Route::get('/sewa/sukses/{rental}', [RentalController::class, 'success'])->name('rentals.success');
+Route::get('/cek-sewa', [RentalController::class, 'track'])->name('rentals.track');
+
+// Autentikasi Admin
 Route::middleware('guest')->group(function () {
     Route::get('/login', [WebAuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [WebAuthController::class, 'login'])->name('login.submit');
@@ -16,8 +26,16 @@ Route::post('/logout', [WebAuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// TODO 4: Mendaftarkan route CRUD web untuk halaman program (khusus admin).
+// Panel Admin: Kelola Penyewaan, Kelola Alat Sewa, dan Promosi
 Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/admin/rentals', [RentalController::class, 'adminIndex'])->name('admin.rentals.index');
+    Route::patch('/admin/rentals/{rental}/status', [RentalController::class, 'updateStatus'])->name('admin.rentals.updateStatus');
+    Route::delete('/admin/rentals/{rental}', [RentalController::class, 'destroy'])->name('admin.rentals.destroy');
+
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::resource('tools', AdminToolController::class)->except(['show']);
+    });
+
     Route::resource('programs', ProgramController::class)->except(['show']);
 });
 
@@ -26,6 +44,7 @@ Route::get('/robots.txt', function () {
         'User-agent: *',
         'Allow: /',
         'Disallow: /api/',
+        'Disallow: /admin/',
         'Disallow: /programs/create',
         'Disallow: /programs/*/edit',
         '',
@@ -41,7 +60,7 @@ Route::get('/robots.txt', function () {
 Route::get('/sitemap.xml', function () {
     $urls = [
         url('/'),
-        url('/programs'),
+        url('/cek-sewa'),
     ];
 
     $xml = view('seo.sitemap', compact('urls'))->render();

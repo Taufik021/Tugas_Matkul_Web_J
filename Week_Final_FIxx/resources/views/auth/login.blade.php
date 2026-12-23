@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Login Admin | BangunSewa')
-@section('description', 'Masuk sebagai Admin BangunSewa untuk mengelola promosi dan upload barang.')
+@section('description', 'Masuk sebagai Admin BangunSewa untuk mengelola penyewaan dan katalog alat bangunan.')
 @section('robots', 'noindex, follow')
 @section('canonical', url('/login'))
 
@@ -11,7 +11,7 @@
         <div style="margin-top:22px">
             <span class="eyebrow">Khusus pengelola</span>
             <h1>Login Admin BangunSewa</h1>
-            <p>Masuk sebagai <strong>Admin</strong> untuk mengunggah, mengedit, dan menghapus barang promosi. Pengunjung dapat langsung melihat katalog tanpa login.</p>
+            <p>Masuk sebagai <strong>Admin</strong> untuk mengelola pengajuan sewa masuk, memperbarui status penyewaan, serta menambah atau mengedit alat bangunan. Pengunjung dapat menyewa dan melacak status tanpa login.</p>
         </div>
     </div>
 

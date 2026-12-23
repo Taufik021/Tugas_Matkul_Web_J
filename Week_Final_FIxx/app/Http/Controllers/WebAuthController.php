@@ -43,7 +43,7 @@ class WebAuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('programs.index'));
+        return redirect()->intended(route('admin.rentals.index'));
     }
 
     public function logout(Request $request): RedirectResponse

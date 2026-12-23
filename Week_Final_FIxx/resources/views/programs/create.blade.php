@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Tambah Promosi | BangunSewa')
-@section('description', 'Tambahkan promosi alat elektronik baru di toko BangunSewa lengkap dengan deskripsi dan gambar.')
+@section('description', 'Tambahkan promosi alat bangunan baru di toko BangunSewa lengkap dengan deskripsi dan gambar.')
 @section('robots', 'noindex, follow')
 @section('canonical', url('/programs/create'))
 
@@ -10,8 +10,8 @@
         <a href="{{ route('programs.index') }}" class="back-link">Kembali</a>
         <div style="margin-top:22px">
             <span class="eyebrow">Promosi baru</span>
-            <h1>Tambah Promosi Alat Elektronik</h1>
-            <p>Lengkapi detail promosi alat elektronik dan pilih gambar dari perangkatmu.</p>
+            <h1>Tambah Promosi Alat Bangunan</h1>
+            <p>Lengkapi detail promosi alat bangunan dan pilih gambar dari perangkatmu.</p>
         </div>
     </div>
 
@@ -27,7 +27,7 @@
 
             <div class="field">
                 <label for="deskripsi">Deskripsi</label>
-                <textarea id="deskripsi" name="deskripsi" rows="5" required class="textarea" placeholder="Ceritakan detail promosi alat elektronik...">{{ old('deskripsi') }}</textarea>
+                <textarea id="deskripsi" name="deskripsi" rows="5" required class="textarea" placeholder="Ceritakan detail promosi alat bangunan...">{{ old('deskripsi') }}</textarea>
                 @error('deskripsi') <p role="alert" class="field-error">{{ $message }}</p> @enderror
             </div>
 

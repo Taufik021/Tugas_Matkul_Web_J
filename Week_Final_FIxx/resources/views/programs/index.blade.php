@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Kelola Promosi Alat Elektronik | BangunSewa')
-@section('description', 'Kelola daftar promosi alat elektronik yang tampil di katalog toko BangunSewa.')
+@section('title', 'Kelola Promosi Alat Bangunan | BangunSewa')
+@section('description', 'Kelola daftar promosi alat bangunan yang tampil di katalog toko BangunSewa.')
 @section('canonical', url('/programs'))
 
 @section('content')
@@ -9,8 +9,8 @@
         <div class="row">
             <div>
                 <span class="eyebrow">Toko BangunSewa</span>
-                <h1>Kelola Promosi Alat Elektronik</h1>
-                <p>Tambah dan kelola promosi alat elektronik. Data yang ditambahkan akan langsung tampil di katalog utama.</p>
+                <h1>Kelola Promosi Alat Bangunan</h1>
+                <p>Tambah dan kelola promosi alat bangunan. Data yang ditambahkan akan langsung tampil di katalog utama.</p>
             </div>
             <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
                 <span class="count-pill">{{ $programs->count() }} promosi</span>

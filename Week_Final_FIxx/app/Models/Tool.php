@@ -29,4 +29,24 @@ class Tool extends Model
     {
         return $this->hasMany(RentalRequest::class);
     }
+
+    public function getFormattedPriceAttribute(): string
+    {
+        return 'Rp' . number_format((int) $this->price_per_day, 0, ',', '.');
+    }
+
+    public function getResolvedImageUrlAttribute(): string
+    {
+        $url = trim((string) $this->image_url);
+
+        if ($url === '') {
+            return '';
+        }
+
+        if (str_starts_with($url, 'http://') || str_starts_with($url, 'https://')) {
+            return $url;
+        }
+
+        return asset(ltrim($url, '/'));
+    }
 }
